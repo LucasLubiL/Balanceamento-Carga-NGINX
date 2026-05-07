@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  web1:
+    image: nginx:alpine
+    volumes:
+      - ./web1:/usr/share/nginx/html
+    networks:
+      - minha-rede
+
+  web2:
+    image: nginx:alpine
+    volumes:
+      - ./web2:/usr/share/nginx/html
+    networks:
+      - minha-rede
+
+  loadbalancer:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - web1
+      - web2
+    networks:
+      - minha-rede
+
+networks:
+  minha-rede:
+    driver: bridge

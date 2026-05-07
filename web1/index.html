@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Landing Page | Banner Central</title>
+  <!-- Fonte simples e limpa do Google Fonts para dar um toque moderno -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f8fafc 0%, #eef2f5 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      /* suavidade na rolagem se houver conteúdo extra */
+      scroll-behavior: smooth;
+    }
+
+    /* Container principal que centraliza o banner e oferece respiro */
+    .landing-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 48px);
+    }
+
+    /* BANNER PRINCIPAL - elemento central da página */
+    .hero-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+      border-radius: 56px;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 8px 18px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 1100px;
+      margin: 20px auto;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      backdrop-filter: blur(0px);
+    }
+
+    .hero-banner:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 32px 55px -15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Área interna do banner com grid flexível */
+    .banner-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 3rem 2.5rem;
+    }
+
+    /* Lado textual (esquerda / principal) */
+    .banner-text {
+      flex: 1.2;
+      min-width: 260px;
+      text-align: left;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #1e40af;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .banner-text h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #0a0c10;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #2563eb, #7c3aed);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .banner-text p {
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      color: #334155;
+      line-height: 1.5;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      max-width: 90%;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: #0f172a;
+      color: white;
+      border: none;
+      padding: 0.85rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #cbd5e1;
+      padding: 0.85rem 2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+    }
+
+    .btn-outline:hover {
+      border-color: #0f172a;
+      background: #f1f5f9;
+      transform: translateY(-2px);
+    }
+
+    /* Lado visual (imagem / ícone decorativo) */
+    .banner-media {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .illustration {
+      background: linear-gradient(145deg, #eef2ff, #e0e7ff);
+      border-radius: 40px;
+      padding: 1rem;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+    }
+
+    .illustration svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .illustration p {
+      font-size: 0.8rem;
+      color: #2563eb;
+      font-weight: 500;
+      margin-top: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    /* footer simples — sem distrair do banner central */
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #5b6e8c;
+      margin-top: 2rem;
+      padding: 1rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* para garantir centralização vertical mesmo com footer */
+    @media (max-width: 760px) {
+      .landing-container {
+        min-height: auto;
+        padding: 20px 0;
+      }
+      
+      .banner-content {
+        padding: 2rem 1.5rem;
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      
+      .banner-text {
+        text-align: center;
+      }
+      
+      .banner-text p {
+        max-width: 100%;
+      }
+      
+      .cta-group {
+        justify-content: center;
+      }
+      
+      .illustration {
+        max-width: 260px;
+        margin-bottom: 0.5rem;
+      }
+    }
+    
+    /* Animações sutis */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .hero-banner {
+      animation: fadeSlideUp 0.6s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+
+
+    <h1>SERVIDOR 1</h1>
+
+
+  <div class="landing-container">
+    <div class="hero-banner">
+      <!-- banner principal contendo todo o conteúdo marcante no meio da tela -->
+      <div class="banner-content">
+        <div class="banner-text">
+          <div class="badge">✨ Destaque da Semana</div>
+          <h1>
+            Transforme ideias em<br>
+            <span class="highlight">experiências únicas</span>
+          </h1>
+          <p>
+            Uma landing page minimalista e poderosa. Seu negócio, portfólio ou projeto merece
+            um espaço moderno, rápido e focado no que realmente importa: a mensagem.
+          </p>
+          <div class="cta-group">
+            <button class="btn-primary" id="ctaPrincipal">
+              Começar agora →
+            </button>
+            <button class="btn-outline" id="ctaSecundario">
+              Saiba mais
+            </button>
+          </div>
+        </div>
+        <div class="banner-media">
+          <div class="illustration">
+            <!-- SVG moderno e amigável representando um banner/design criativo -->
+            <svg viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="40" width="240" height="130" rx="20" fill="url(#gradCard)" stroke="#CBD5E1" stroke-width="1.5" />
+              <circle cx="70" cy="85" r="14" fill="white" stroke="#64748B" stroke-width="1.2" />
+              <rect x="96" y="78" width="84" height="12" rx="6" fill="white" opacity="0.9" />
+              <rect x="96" y="98" width="120" height="8" rx="4" fill="white" opacity="0.7" />
+              <rect x="96" y="114" width="72" height="6" rx="3" fill="white" opacity="0.5" />
+              <path d="M190 128 L208 144 L226 128" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <circle cx="208" cy="144" r="5" fill="#F97316" stroke="white" stroke-width="1.5"/>
+              <rect x="58" y="138" width="164" height="20" rx="10" fill="white" fill-opacity="0.25" />
+              <defs>
+                <linearGradient id="gradCard" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <p>design inteligente • foco no visitante</p>
+          </div>
+        </div>
+      </div>
+      <!-- rodapé discreto dentro do banner? melhor deixar fora para manter clean, mas vou por algo bem leve abaixo do banner, ainda dentro da caixa principal? não, vou por após, mas sempre centralizado -->
+    </div>
+  </div>
+  <div class="footer-note">
+    🌟 Landing page com banner central | moderno, responsivo e pronto para uso
+  </div>
+
+  <!-- interação simples para demonstrar funcionalidade (alertas básicos para os cliques) -->
+  <script>
+    (function() {
+      const btnPrincipal = document.getElementById('ctaPrincipal');
+      const btnSecundario = document.getElementById('ctaSecundario');
+      
+      if (btnPrincipal) {
+        btnPrincipal.addEventListener('click', function(e) {
+          e.preventDefault();
+          // efeito visual de clique e pequeno feedback
+          btnPrincipal.style.transform = 'scale(0.97)';
+          setTimeout(() => { btnPrincipal.style.transform = ''; }, 150);
+          alert('🎉 Obrigado pelo interesse! Essa é uma ação demonstrativa. Seu futuro projeto começa aqui.');
+        });
+      }
+      
+      if (btnSecundario) {
+        btnSecundario.addEventListener('click', function(e) {
+          e.preventDefault();
+          btnSecundario.style.transform = 'scale(0.97)';
+          setTimeout(() => { btnSecundario.style.transform = ''; }, 150);
+          alert('📘 Aqui você pode adicionar mais informações, cases ou detalhes do seu serviço. Personalize com a sua identidade!');
+        });
+      }
+      
+      // efeito adicional: pequena interação ao passar o mouse no banner já tem hover no css, mas fica elegante
+      console.log('Landing page com banner central carregada!');
+    })();
+  </script>
+</body>
+</html>
