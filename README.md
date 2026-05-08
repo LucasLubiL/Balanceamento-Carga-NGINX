@@ -158,7 +158,7 @@ docker compose down
 
 ## 📚 Link Vídeo
 
-chttps://youtu.be/Le-2zNmGi6A
+https://youtu.be/Le-2zNmGi6A
 
 ---
 
