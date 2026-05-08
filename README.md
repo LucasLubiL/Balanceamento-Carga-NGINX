@@ -154,6 +154,14 @@ docker compose down
 
 ---
 
+---
+
+## 📚 Link Vídeo
+
+chttps://youtu.be/Le-2zNmGi6A
+
+---
+
 ## 👨‍💻 Autor
 
 Projeto acadêmico de Redes e Sistemas Distribuídos.
